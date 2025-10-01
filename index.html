@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MN Ascend - Professional Website Design & SEO Management</title>
+    <meta name="description" content="MN Ascend specializes in professional website design, development, and SEO management. Boost your online presence with our expert services.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .hover-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .hover-lift:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+        .mobile-menu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+        .mobile-menu.open { max-height: 400px; }
+        .nav-link { position: relative; transition: color 0.3s ease; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -5px; left: 0; background-color: #2563eb; transition: width 0.3s ease; }
+        .nav-link:hover::after { width: 100%; }
+        .btn-primary { background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); transition: all 0.3s ease; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3); }
+    </style>
+</head>
+<body class="scroll-smooth">
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-transparent">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <a href="#home" class="text-2xl font-bold text-white" id="logo">MN Ascend</a>
+                <div class="hidden md:flex space-x-8" id="desktop-nav">
+                    <a href="#home" class="nav-link text-white">Home</a>
+                    <a href="#services" class="nav-link text-white">Services</a>
+                    <a href="#about" class="nav-link text-white">About</a>
+                    <a href="#portfolio" class="nav-link text-white">Portfolio</a>
+                    <a href="#blog" class="nav-link text-white">Blog</a>
+                    <a href="#contact" class="nav-link text-white">Contact</a>
+                </div>
+                <a href="#contact" class="hidden md:block btn-primary text-white px-6 py-2 rounded-lg font-semibold">Get Started</a>
+                <button class="md:hidden text-white" id="mobile-menu-btn">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            <div class="mobile-menu md:hidden mt-4" id="mobile-menu">
+                <div class="flex flex-col space-y-4 pb-4">
+                    <a href="#home" class="text-white hover:text-blue-200">Home</a>
+                    <a href="#services" class="text-white hover:text-blue-200">Services</a>
+                    <a href="#about" class="text-white hover:text-blue-200">About</a>
+                    <a href="#portfolio" class="text-white hover:text-blue-200">Portfolio</a>
+                    <a href="#blog" class="text-white hover:text-blue-200">Blog</a>
+                    <a href="#contact" class="text-white hover:text-blue-200">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="gradient-bg text-white min-h-screen flex items-center">
+        <div class="container mx-auto px-4 py-20">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6">Elevate Your Online Presence</h1>
+                <p class="text-xl md:text-2xl mb-8 text-blue-100">Professional website design, development, and SEO management that drives results and builds trust with your audience.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="#contact" class="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors hover-lift">Get Started Today</a>
+                    <a href="#services" class="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors">View Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Services</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">We provide comprehensive digital solutions to help your business thrive online</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-lift flex flex-col h-full">
+                    <div class="text-blue-600 text-4xl mb-4"><i class="fas fa-code"></i></div>
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">Website Design & Development</h3>
+                    <p class="text-gray-600 mb-4 flex-grow">Custom, responsive websites built with modern technologies and best practices.</p>
+                    <div class="text-blue-600 font-semibold mt-auto">Starting at $1,000</div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-lift flex flex-col h-full">
+                    <div class="text-blue-600 text-4xl mb-4"><i class="fas fa-search"></i></div>
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">SEO Optimization</h3>
+                    <p class="text-gray-600 mb-4 flex-grow">Comprehensive SEO strategies to improve your search engine rankings and visibility.</p>
+                    <div class="text-blue-600 font-semibold mt-auto">Included in the website</div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-lift flex flex-col h-full">
+                    <div class="text-blue-600 text-4xl mb-4"><i class="fas fa-chart-line"></i></div>
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">SEO Management</h3>
+                    <p class="text-gray-600 mb-4 flex-grow">Ongoing SEO monitoring, reporting, and optimization to maintain top performance.</p>
+                    <div class="text-blue-600 font-semibold mt-auto">$97/month</div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg hover-lift flex flex-col h-full">
+                    <div class="text-blue-600 text-4xl mb-4"><i class="fas fa-robot"></i></div>
+                    <h3 class="text-xl font-semibold mb-4 text-gray-800">AI Workflow Automation</h3>
+                    <p class="text-gray-600 mb-4 flex-grow">Streamline your business processes with intelligent automation solutions.</p>
+                    <div class="text-blue-600 font-semibold mt-auto">Custom Pricing</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action Section -->
+    <section class="py-16 bg-blue-600">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">Ready to Transform Your Online Presence?</h2>
+                <p class="text-xl text-blue-100 mb-8">Get in contact with the agency now and let's discuss how we can help your business succeed online.</p>
+                <a href="#contact" class="bg-white text-blue-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors hover-lift inline-block">Contact Us Today</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-12 items-center mb-20">
+                    <div>
+                        <h2 class="text-4xl font-bold text-gray-800 mb-6">Meet Zander Martin</h2>
+                        <p class="text-lg text-gray-600 mb-6">With over 8 years of experience in web development and digital marketing, I founded MN Ascend with a simple mission: to help businesses succeed online through exceptional website design and proven SEO strategies.</p>
+                        <p class="text-lg text-gray-600 mb-6">I believe in building long-term partnerships with my clients, providing not just services, but ongoing support and accountability. Every project is approached with dedication, attention to detail, and a commitment to delivering measurable results.</p>
+                        <p class="text-lg text-gray-600">When you work with MN Ascend, you're not just hiring a service provider – you're gaining a dedicated partner invested in your success.</p>
+                    </div>
+                    <div>
+                        <div class="bg-gradient-to-br from-blue-500 to-blue-700 p-8 rounded-xl text-white">
+                            <h3 class="text-2xl font-bold mb-4">Why Choose MN Ascend?</h3>
+                            <ul class="space-y-3">
+                                <li class="flex items-center"><i class="fas fa-check-circle mr-3"></i>Personal accountability and direct communication</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle mr-3"></i>Proven track record of success</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle mr-3"></i>Transparent processes and regular updates</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle mr-3"></i>Ongoing support and optimization</li>
+                                <li class="flex items-center"><i class="fas fa-check-circle mr-3"></i>Results-driven approach</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid md:grid-cols-3 gap-8 text-center">
+                    <div><div class="text-4xl font-bold text-blue-600 mb-2">50+</div><div class="text-gray-600">Websites Built</div></div>
+                    <div><div class="text-4xl font-bold text-blue-600 mb-2">95%</div><div class="text-gray-600">Client Satisfaction</div></div>
+                    <div><div class="text-4xl font-bold text-blue-600 mb-2">8+</div><div class="text-gray-600">Years Experience</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">What Our Clients Say</h2>
+                <p class="text-xl text-gray-600">Real results from real businesses</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"MN Ascend transformed our online presence completely. Our website looks amazing and our SEO rankings have improved dramatically."</p>
+                    <div><div class="font-semibold text-gray-800">Sarah Johnson</div><div class="text-gray-600">Tech Startup Inc.</div></div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"Professional, reliable, and results-driven. Zander delivered exactly what he promised and more. Highly recommended!"</p>
+                    <div><div class="font-semibold text-gray-800">Mike Chen</div><div class="text-gray-600">Local Restaurant</div></div>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg">
+                    <div class="flex mb-4">
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                        <i class="fas fa-star text-yellow-400"></i>
+                    </div>
+                    <p class="text-gray-700 mb-6 italic">"The attention to detail and ongoing support has been exceptional. Our conversion rates have increased by 40%."</p>
+                    <div><div class="font-semibold text-gray-800">Emily Davis</div><div class="text-gray-600">E-commerce Store</div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Our Work</h2>
+                <p class="text-xl text-gray-600">Showcasing successful projects and client transformations</p>
+            </div>
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="bg-gray-50 p-12 rounded-xl">
+                    <i class="fas fa-tools text-6xl text-blue-600 mb-6"></i>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-6">Portfolio Coming Soon</h3>
+                    <p class="text-xl text-gray-600 mb-8">We're currently working on showcasing our latest projects. In the meantime, we'd love to discuss how we can help transform your online presence.</p>
+                    <a href="#contact" class="btn-primary text-white px-8 py-3 rounded-lg font-semibold">Schedule a Consultation</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Blog & Resources</h2>
+                <p class="text-xl text-gray-600">Insights, tips, and strategies to help your business succeed online</p>
+            </div>
+            <div class="max-w-4xl mx-auto grid gap-8">
+                <article class="bg-white p-8 rounded-xl shadow-lg hover-lift">
+                    <div class="flex items-center mb-4">
+                        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-semibold">SEO</span>
+                        <span class="text-gray-500 ml-4">March 15, 2024</span>
+                        <span class="text-gray-500 ml-4">5 min read</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 hover:text-blue-600 transition-colors cursor-pointer">10 Essential SEO Tips for Small Businesses</h3>
+                    <p class="text-gray-600 mb-6">Discover the fundamental SEO strategies that can help your small business compete with larger competitors online.</p>
+                    <button class="text-blue-600 font-semibold hover:text-blue-700 transition-colors">Read More →</button>
+                </article>
+                <article class="bg-white p-8 rounded-xl shadow-lg hover-lift">
+                    <div class="flex items-center mb-4">
+                        <span class="bg-blue-100 text-blue-600 px-3 py-1 rounded-full text-sm font-semibold">Web Design</span>
+                        <span class="text-gray-500 ml-4">March 10, 2024</span>
+                        <span class="text-gray-500 ml-4">7 min read</span>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4 hover:text-blue-600 transition-colors cursor-pointer">Why Mobile-First Design Matters in 2024</h3>
+                    <p class="text-gray-600 mb-6">Learn why prioritizing mobile user experience is crucial for your website's success and search engine rankings.</p>
+                    <button class="text-blue-600 font-semibold hover:text-blue-700 transition-colors">Read More →</button>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Get In Touch</h2>
+                <p class="text-xl text-gray-600">Ready to elevate your online presence? Let's discuss your project and goals.</p>
+            </div>
+            <div class="max-w-6xl mx-auto">
+                <div class="grid lg:grid-cols-2 gap-12">
+                    <div>
+                        <h3 class="text-3xl font-bold text-gray-800 mb-6">Send Us a Message</h3>
+                        <form id="contact-form" class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 font-semibold mb-2">Full Name</label>
+                                <input type="text" id="name" name="name" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition-colors" placeholder="Your full name">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 font-semibold mb-2">Email Address</label>
+                                <input type="email" id="email" name="email" required class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition-colors" placeholder="your@email.com">
+                            </div>
+                            <div>
+                                <label for="phone" class="block text-gray-700 font-semibold mb-2">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition-colors" placeholder="(555) 123-4567">
+                            </div>
+                            <div>
+                                <label for="message" class="block text-gray-700 font-semibold mb-2">Message</label>
+                                <textarea id="message" name="message" required rows="5" class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none transition-colors" placeholder="Tell us about your project..."></textarea>
+                            </div>
+                            <button type="submit" class="w-full btn-primary text-white px-8 py-4 rounded-lg font-semibold">Send Message</button>
+                        </form>
+                        <div id="form-success" class="bg-green-50 border border-green-200 rounded-lg p-6 text-center mt-6 hidden">
+                            <i class="fas fa-check-circle text-green-500 text-4xl mb-4"></i>
+                            <h4 class="text-xl font-semibold text-green-800 mb-2">Thank You!</h4>
+                            <p class="text-green-700">Your message has been sent successfully. We'll get back to you within 24 hours.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-bold text-gray-800 mb-6">Contact Information</h3>
+                        <p class="text-gray-600 mb-8">Ready to discuss your project? Reach out using any of the methods below, and we'll respond promptly.</p>
+                        <div class="space-y-6">
+                            <div class="flex items-center">
+                                <div class="bg-blue-100 p-3 rounded-lg mr-4"><i class="fas fa-phone text-blue-600"></i></div>
+                                <div><div class="font-semibold text-gray-800">Phone</div><a href="tel:+15551234567" class="text-blue-600 hover:text-blue-700">(555) 123-4567</a></div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="bg-blue-100 p-3 rounded-lg mr-4"><i class="fas fa-envelope text-blue-600"></i></div>
+                                <div><div class="font-semibold text-gray-800">Email</div><a href="mailto:info@mnascend.com" class="text-blue-600 hover:text-blue-700">info@mnascend.com</a></div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="bg-blue-100 p-3 rounded-lg mr-4"><i class="fas fa-map-marker-alt text-blue-600"></i></div>
+                                <div><div class="font-semibold text-gray-800">Location</div><div class="text-gray-600">Minnesota, USA</div></div>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="bg-blue-100 p-3 rounded-lg mr-4"><i class="fas fa-clock text-blue-600"></i></div>
+                                <div><div class="font-semibold text-gray-800">Response Time</div><div class="text-gray-600">Within 24 hours</div></div>
+                            </div>
+                        </div>
+                        <div class="mt-8 p-6 bg-gray-50 rounded-lg">
+                            <h4 class="font-bold text-gray-800 mb-4">Connect With Us</h4>
+                            <div class="flex space-x-4">
+                                <a href="#" class="text-blue-600 hover:text-blue-700 text-2xl"><i class="fab fa-linkedin"></i></a>
+                                <a href="#" class="text-blue-600 hover:text-blue-700 text-2xl"><i class="fab fa-twitter"></i></a>
+                                <a href="#" class="text-blue-600 hover:text-blue-700 text-2xl"><i class="fab fa-facebook"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-2xl font-bold mb-4">MN Ascend</h3>
+                    <p class="text-gray-300 mb-4">Professional website design and SEO management services that drive results and build trust.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-linkedin text-xl"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-twitter text-xl"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-facebook text-xl"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Services</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#services" class="hover:text-white">Website Design</a></li>
+                        <li><a href="#services" class="hover:text-white">SEO Optimization</a></li>
+                        <li><a href="#services" class="hover:text-white">SEO Management</a></li>
+                        <li><a href="#services" class="hover:text-white">AI Automation</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Company</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="#about" class="hover:text-white">About</a></li>
+                        <li><a href="#portfolio" class="hover:text-white">Portfolio</a></li>
+                        <li><a href="#blog" class="hover:text-white">Blog</a></li>
+                        <li><a href="#contact" class="hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <div class="space-y-2 text-gray-300">
+                        <div><i class="fas fa-phone mr-2"></i><a href="tel:+15551234567" class="hover:text-white">(555) 123-4567</a></div>
+                        <div><i class="fas fa-envelope mr-2"></i><a href="mailto:info@mnascend.com" class="hover:text-white">info@mnascend.com</a></div>
+                        <div><i class="fas fa-map-marker-alt mr-2"></i>Minnesota, USA</div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+                <p>&copy; 2024 MN Ascend. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = mobileMenuBtn.querySelector('i');
+
+        mobileMenuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('open');
+            if (mobileMenu.classList.contains('open')) {
+                mobileMenuIcon.classList.remove('fa-bars');
+                mobileMenuIcon.classList.add('fa-times');
+            } else {
+                mobileMenuIcon.classList.remove('fa-times');
+                mobileMenuIcon.classList.add('fa-bars');
+            }
+        });
+
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        const logo = document.getElementById('logo');
+        const desktopNav = document.getElementById('desktop-nav');
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white', 'shadow-lg');
+                navbar.classList.remove('bg-transparent');
+                logo.classList.remove('text-white');
+                logo.classList.add('text-blue-600');
+                
+                const navLinks = desktopNav.querySelectorAll('a');
+                navLinks.forEach(function(link) {
+                    link.classList.remove('text-white');
+                    link.classList.add('text-gray-700');
+                });
+            } else {
+                navbar.classList.remove('bg-white', 'shadow-lg');
+                navbar.classList.add('bg-transparent');
+                logo.classList.add('text-white');
+                logo.classList.remove('text-blue-600');
+                
+                const navLinks = desktopNav.querySelectorAll('a');
+                navLinks.forEach(function(link) {
+                    link.classList.add('text-white');
+                    link.classList.remove('text-gray-700');
+                });
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    mobileMenu.classList.remove('open');
+                    mobileMenuIcon.classList.remove('fa-times');
+                    mobileMenuIcon.classList.add('fa-bars');
+                }
+            });
+        });
+
+        // Initialize EmailJS
+        emailjs.init("wvOqn4oAbE8QNlqIz");
+
+        // Contact form handling
+        const contactForm = document.getElementById('contact-form');
+        const formSuccess = document.getElementById('form-success');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            
+            submitBtn.innerHTML = 'Sending...';
+            submitBtn.disabled = true;
+            
+            // Prepare email parameters
+            const templateParams = {
+                to_email: 'zmartin@mnascend.com',
+                from_name: document.getElementById('name').value,
+                from_email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                message: document.getElementById('message').value,
+                subject: 'New Contact Form Submission from MN Ascend Website'
+            };
+            
+            // Send email using EmailJS
+            emailjs.send('service_7p9m5dr', 'template_xj8k4qm', templateParams)
+                .then(function(response) {
+                    console.log('Email sent successfully:', response.status, response.text);
+                    contactForm.style.display = 'none';
+                    formSuccess.classList.remove('hidden');
+                    
+                    setTimeout(function() {
+                        contactForm.reset();
+                        contactForm.style.display = 'block';
+                        formSuccess.classList.add('hidden');
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    }, 5000);
+                }, function(error) {
+                    console.log('Email failed to send:', error);
+                    alert('Sorry, there was an error sending your message. Please try again or contact us directly at zmartin@mnascend.com');
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                });
+        });
+    </script>
+</body>
+</html>

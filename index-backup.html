@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MN Ascend - Professional Website Design & SEO Management</title>
+    <meta name="description" content="MN Ascend specializes in professional website design, development, and SEO management. Boost your online presence with our expert services.">
+    <meta name="keywords" content="website design, SEO, web development, digital marketing, Minnesota">
+    <meta name="author" content="Zander Martin">
+    
+    <!-- Open Graph meta tags -->
+    <meta property="og:title" content="MN Ascend - Professional Website Design & SEO Management">
+    <meta property="og:description" content="Boost your online presence with professional website design and SEO management services.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://mnascend.com">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- React and React DOM CDN -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    
+    <!-- React Router CDN -->
+    <script src="https://unpkg.com/react-router-dom@6.8.0/dist/umd/react-router-dom.production.min.js"></script>
+    
+    <!-- Babel for JSX transformation -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Custom Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS for animations -->
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    
+    <!-- Structured Data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "MN Ascend",
+        "description": "Professional website design, development, and SEO management services",
+        "founder": {
+            "@type": "Person",
+            "name": "Zander Martin"
+        },
+        "address": {
+            "@type": "PostalAddress",
+            "addressRegion": "Minnesota",
+            "addressCountry": "US"
+        },
+        "telephone": "+1-555-123-4567",
+        "email": "info@mnascend.com",
+        "url": "https://mnascend.com",
+        "sameAs": [
+            "https://linkedin.com/in/zandermartin",
+            "https://twitter.com/mnascend"
+        ],
+        "serviceArea": {
+            "@type": "State",
+            "name": "Minnesota"
+        },
+        "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Web Services",
+            "itemListElement": [
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "Website Design & Development"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "SEO Optimization"
+                    }
+                },
+                {
+                    "@type": "Offer",
+                    "itemOffered": {
+                        "@type": "Service",
+                        "name": "SEO Management"
+                    }
+                }
+            ]
+        }
+    }
+    </script>
+</head>
+<body class="smooth-scroll">
+    <div id="root"></div>
+    
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+        const { BrowserRouter, Routes, Route, Link, useLocation } = ReactRouterDOM;
+        
+        // Smooth scroll utility
+        const smoothScrollTo = (elementId) => {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        };
+        
+        // Header Component
+        const Header = () => {
+            const [isMenuOpen, setIsMenuOpen] = useState(false);
+            const [scrolled, setScrolled] = useState(false);
+            const location = useLocation();
+            
+            useEffect(() => {
+                const handleScroll = () => {
+                    setScrolled(window.scrollY > 50);
+                };
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+            
+            const isHome = location.pathname === '/';
+            
+            return (
+                <header className={`fixed w-full top-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-lg' : 'bg-transparent'}`}>
+                    <nav className="container mx-auto px-4 py-4">
+                        <div className="flex justify-between items-center">
+                            <Link to="/" className="text-2xl font-bold text-primary-600">
+                                MN Ascend
+                            </Link>
+                            
+                            {/* Desktop Navigation */}
+                            <div className="hidden md:flex space-x-8">
+                                <Link to="/" className="text-gray-700 hover:text-primary-600 transition-colors">Home</Link>
+                                <Link to="/services" className="text-gray-700 hover:text-primary-600 transition-colors">Services</Link>
+                                <Link to="/about" className="text-gray-700 hover:text-primary-600 transition-colors">About</Link>
+                                <Link to="/portfolio" className="text-gray-700 hover:text-primary-600 transition-colors">Portfolio</Link>
+                                <Link to="/blog" className="text-gray-700 hover:text-primary-600 transition-colors">Blog</Link>
+                                <Link to="/contact" className="text-gray-700 hover:text-primary-600 transition-colors">Contact</Link>
+                            </div>
+                            
+                            <Link to="/contact" className="hidden md:block bg-primary-600 text-white px-6 py-2 rounded-lg hover:bg-primary-700 transition-colors">
+                                Get Started
+                            </Link>
+                            
+                            {/* Mobile menu button */}
+                            <button 
+                                className="md:hidden text-gray-700"
+                                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                            >
+                                <i className={`fas ${isMenuOpen ? 'fa-times' : 'fa-bars'} text-xl`}></i>
+                            </button>
+                        </div>
+                        
+                        {/* Mobile Navigation */}
+                        {isMenuOpen && (
+                            <div className="md:hidden mt-4 pb-4">
+                                <div className="flex flex-col space-y-4">
+                                    <Link to="/" className="text-gray-700 hover:text-primary-600 transition-colors">Home</Link>
+                                    <Link to="/services" className="text-gray-700 hover:text-primary-600 transition-colors">Services</Link>
+                                    <Link to="/about" className="text-gray-700 hover:text-primary-600 transition-colors">About</Link>
+                                    <Link to="/portfolio" className="text-gray-700 hover:text-primary-600 transition-colors">Portfolio</Link>
+                                    <Link to="/blog" className="text-gray-700 hover:text-primary-600 transition-colors">Blog</Link>
+                                    <Link to="/contact" className="text-gray-700 hover:text-primary-600 transition-colors">Contact</Link>
+                                    <Link to="/contact" className="bg-primary-600 text-white px-6 py-2 rounded-lg hover:bg-primary-700 transition-colors inline-block text-center">
+                                        Get Started
+                                    </Link>
+                                </div>
+                            </div>
+                        )}
+                    </nav>
+                </header>
+            );
+        };
+        
+        // Hero Section Component
+        const HeroSection = () => {
+            return (
+                <section className="gradient-bg text-white min-h-screen flex items-center">
+                    <div className="container mx-auto px-4 py-20">
+                        <div className="max-w-4xl mx-auto text-center fade-in-up">
+                            <h1 className="text-5xl md:text-6xl font-bold mb-6">
+                                Elevate Your Online Presence
+                            </h1>
+                            <p className="text-xl md:text-2xl mb-8 text-blue-100">
+                                Professional website design, development, and SEO management that drives results and builds trust with your audience.
+                            </p>
+                            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                                <Link to="/contact" className="bg-white text-primary-600 px-8 py-4 rounded-lg font-semibold hover:bg-gray-100 transition-colors hover-lift">
+                                    Get Started Today
+                                </Link>
+                                <Link to="/services" className="border-2 border-white text-white px-8 py-4 rounded-lg font-semibold hover:bg-white hover:text-primary-600 transition-colors">
+                                    View Services
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+        
+        // Services Preview Component
+        const ServicesPreview = () => {
+            const services = [
+                {
+                    icon: 'fas fa-code',
+                    title: 'Website Design & Development',
+                    description: 'Custom, responsive websites built with modern technologies and best practices.'
+                },
+                {
+                    icon: 'fas fa-search',
+                    title: 'SEO Optimization',
+                    description: 'Comprehensive SEO strategies to improve your search engine rankings and visibility.'
+                },
+                {
+                    icon: 'fas fa-chart-line',
+                    title: 'SEO Management',
+                    description: 'Ongoing SEO monitoring, reporting, and optimization to maintain top performance.'
+                },
+                {
+                    icon: 'fas fa-robot',
+                    title: 'AI Workflow Automation',
+                    description: 'Streamline your business processes with intelligent automation solutions.'
+                }
+            ];
+            
+            return (
+                <section className="py-20 bg-gray-50">
+                    <div className="container mx-auto px-4">
+                        <div className="text-center mb-16 fade-in-up">
+                            <h2 className="text-4xl font-bold text-gray-800 mb-4">Our Services</h2>
+                            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+                                We provide comprehensive digital solutions to help your business thrive online
+                            </p>
+                        </div>
+                        
+                        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                            {services.map((service, index) => (
+                                <div key={index} className="bg-white p-8 rounded-xl shadow-lg hover-lift fade-in-up">
+                                    <div className="text-primary-600 text-4xl mb-4">
+                                        <i className={service.icon}></i>
+                                    </div>
+                                    <h3 className="text-xl font-semibold mb-4 text-gray-800">{service.title}</h3>
+                                    <p className="text-gray-600">{service.description}</p>
+                                </div>
+                            ))}
+                        </div>
+                        
+                        <div className="text-center mt-12">
+                            <Link to="/services" className="bg-primary-600 text-white px-8 py-3 rounded-lg hover:bg-primary-700 transition-colors font-semibold">
+                                View All Services
+                            </Link>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+        
+        // Testimonials Component
+        const Testimonials = () => {
+            const testimonials = [
+                {
+                    name: 'Sarah Johnson',
+                    company: 'Tech Startup Inc.',
+                    text: 'MN Ascend transformed our online presence completely. Our website looks amazing and our SEO rankings have improved dramatically.',
+                    rating: 5
+                },
+                {
+                    name: 'Mike Chen',
+                    company: 'Local Restaurant',
+                    text: 'Professional, reliable, and results-driven. Zander delivered exactly what he promised and more. Highly recommended!',
+                    rating: 5
+                },
+                {
+                    name: 'Emily Davis',
+                    company: 'E-commerce Store',
+                    text: 'The attention to detail and ongoing support has been exceptional. Our conversion rates have increased by 40%.',
+                    rating: 5
+                }
+            ];
+            
+            return (
+                <section className="py-20 bg-white">
+                    <div className="container mx-auto px-4">
+                        <div className="text-center mb-16 fade-in-up">
+                            <h2 className="text-4xl font-bold text-gray-800 mb-4">What Our Clients Say</h2>
+                            <p className="text-xl text-gray-600">Real results from real businesses</p>
+                        </div>
+                        
+                        <div className="grid md:grid-cols-3 gap-8">
+                            {testimonials.map((testimonial, index) => (
+                                <div key={index} className="bg-gray-50 p-8 rounded-xl fade-in-up">
+                                    <div className="flex mb-4">
+                                        {[...Array(testimonial.rating)].map((_, i) => (
+                                            <i key={i} className="fas fa-star text-yellow-400"></i>
+                                        ))}
+                                    </div>
+                                    <p className="text-gray-700 mb-6 italic">"{testimonial.text}"</p>
+                                    <div>
+                                        <div className="font-semibold text-gray-800">{testimonial.name}</div>
+                                        <div className="text-gray-600">{testimonial.company}</div>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+        
+        // Home Page Component
+        const HomePage = () => {
+            return (
+                <div>
+                    <HeroSection />
+                    <ServicesPreview />
+                    <Testimonials />
+                </div>
+            );
+        };
+        
+        // Services Page Component
+        const ServicesPage = () => {
+            const services = [
+                {
+                    icon: 'fas fa-code',
+                    title: 'Website Design & Development',
+                    description: 'Custom, responsive websites built with modern technologies and best practices.',
+                    features: ['Responsive Design', 'Fast Loading', 'SEO Optimized', 'Mobile First', 'Custom Development'],
+                    price: 'Starting at $2,500'
+                },
+                {
+                    icon: 'fas fa-search',
+                    title: 'SEO Optimization',
+                    description: 'Comprehensive SEO strategies to improve your search engine rankings and visibility.',
+                    features: ['Keyword Research', 'On-Page SEO', 'Technical SEO', 'Content Strategy', 'Competitive Analysis'],
+                    price: 'Starting at $1,200/month'
+                },
+                {
+                    icon: 'fas fa-chart-line',
+                    title: 'SEO Management',
+                    description: 'Ongoing SEO monitoring, reporting, and optimization to maintain top performance.',
+                    features: ['Monthly Reports', 'Rank Tracking', 'Content Updates', 'Link Building', '24/7 Monitoring'],
+                    price: 'Starting at $800/month'
+                },
+                {
+                    icon: 'fas fa-robot',
+                    title: 'AI Workflow Automation',
+                    description: 'Streamline your business processes with intelligent automation solutions.',
+                    features: ['Process Analysis', 'Custom Automation', 'Integration Setup', 'Training & Support', 'Ongoing Optimization'],
+                    price: 'Custom Pricing'
+                }
+            ];
+            
+            return (
+                <div className="pt-24">
+                    <section className="py-20 bg-gradient-to-r from-primary-600 to-primary-800 text-white">
+                        <div className="container mx-auto px-4 text-center">
+                            <h1 className="text-5xl font-bold mb-6 fade-in-up">Our Services</h1>
+                            <p className="text-xl max-w-3xl mx-auto fade-in-up">
+                                Comprehensive digital solutions designed to elevate your business and drive measurable results
+                            </p>
+                        </div>
+                    </section>
+                    
+                    <section className="py-20">
+                        <div className="container mx-auto px-4">
+                            <div className="grid lg:grid-cols-2 gap-12">
+                                {services.map((service, index) => (
+                                    <div key={index} className="bg-white p-8 rounded-xl shadow-lg hover-lift fade-in-up">
+                                        <div className="flex items-center mb-6">
+                                            <div className="text-primary-600 text-4xl mr-4">
+                                                <i className={service.icon}></i>
+                                            </div>
+                                            <div>
+                                                <h3 className="text-2xl font-bold text-gray-800">{service.title}</h3>
+                                                <p className="text-primary-600 font-semibold">{service.price}</p>
+                                            </div>
+                                        </div>
+                                        
+                                        <p className="text-gray-600 mb-6">{service.description}</p>
+                                        
+                                        <ul className="space-y-2 mb-6">
+                                            {service.features.map((feature, i) => (
+                                                <li key={i} className="flex items-center text-gray-700">
+                                                    <i className="fas fa-check text-green-500 mr-3"></i>
+                                                    {feature}
+                                                </li>
+                                            ))}
+                                        </ul>
+                                        
+                                        <Link to="/contact" className="bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors font-semibold">
+                                            Get Started
+                                        </Link>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            );
+        };
+        
+        // About Page Component
+        const AboutPage = () => {
+            return (
+                <div className="pt-24">
+                    <section className="py-20 bg-gradient-to-r from-primary-600 to-primary-800 text-white">
+                        <div className="container mx-auto px-4 text-center">
+                            <h1 className="text-5xl font-bold mb-6 fade-in-up">About MN Ascend</h1>
+                            <p className="text-xl max-w-3xl mx-auto fade-in-up">
+                                Your trusted partner in digital growth and online success
+                            </p>
+                        </div>
+                    </section>
+                    
+                    <section className="py-20">
+                        <div className="container mx-auto px-4">
+                            <div className="max-w-4xl mx-auto">
+                                <div className="grid md:grid-cols-2 gap-12 items-center mb-20">
+                                    <div className="fade-in-up">
+                                        <h2 className="text-4xl font-bold text-gray-800 mb-6">Meet Zander Martin</h2>
+                                        <p className="text-lg text-gray-600 mb-6">
+                                            With over 8 years of experience in web development and digital marketing, I founded MN Ascend with a simple mission: to help businesses succeed online through exceptional website design and proven SEO strategies.
+                                        </p>
+                                        <p className="text-lg text-gray-600 mb-6">
+                                            I believe in building long-term partnerships with my clients, providing not just services, but ongoing support and accountability. Every project is approached with dedication, attention to detail, and a commitment to delivering measurable results.
+                                        </p>
+                                        <p className="text-lg text-gray-600">
+                                            When you work with MN Ascend, you're not just hiring a service provider – you're gaining a dedicated partner invested in your success.
+                                        </p>
+                                    </div>
+                                    <div className="fade-in-up">
+                                        <div className="bg-gradient-to-br from-primary-500 to-primary-700 p-8 rounded-xl text-white">
+                                            <h3 className="text-2xl font-bold mb-4">Why Choose MN Ascend?</h3>
+                                            <ul className="space-y-3">
+                                                <li className="flex items-center">
+                                                    <i className="fas fa-check-circle mr-3"></i>
+                                                    Personal accountability and direct communication
+                                                </li>
+                                                <li className="flex items-center">
+                                                    <i className="fas fa-check-circle mr-3"></i>
+                                                    Proven track record of success
+                                                </li>
+                                                <li className="flex items-center">
+                                                    <i className="fas fa-check-circle mr-3"></i>
+                                                    Transparent processes and regular updates
+                                                </li>
+                                                <li className="flex items-center">
+                                                    <i className="fas fa-check-circle mr-3"></i>
+                                                    Ongoing support and optimization
+                                                </li>
+                                                <li className="flex items-center">
+                                                    <i className="fas fa-check-circle mr-3"></i>
+                                                    Results-driven approach
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div className="grid md:grid-cols-3 gap-8 text-center">
+                                    <div className="fade-in-up">
+                                        <div className="text-4xl font-bold text-primary-600 mb-2">50+</div>
+                                        <div className="text-gray-600">Websites Built</div>
+                                    </div>
+                                    <div className="fade-in-up">
+                                        <div className="text-4xl font-bold text-primary-600 mb-2">95%</div>
+                                        <div className="text-gray-600">Client Satisfaction</div>
+                                    </div>
+                                    <div className="fade-in-up">
+                                        <div className="text-4xl font-bold text-primary-600 mb-2">8+</div>
+                                        <div className="text-gray-600">Years Experience</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            );
+        };
+        
+        // Portfolio Page Component
+        const PortfolioPage = () => {
+            return (
+                <div className="pt-24">
+                    <section className="py-20 bg-gradient-to-r from-primary-600 to-primary-800 text-white">
+                        <div className="container mx-auto px-4 text-center">
+                            <h1 className="text-5xl font-bold mb-6 fade-in-up">Our Work</h1>
+                            <p className="text-xl max-w-3xl mx-auto fade-in-up">
+                                Showcasing successful projects and client transformations
+                            </p>
+                        </div>
+                    </section>
+                    
+                    <section className="py-20">
+                        <div className="container mx-auto px-4">
+                            <div className="max-w-4xl mx-auto text-center">
+                                <div className="bg-gray-50 p-12 rounded-xl fade-in-up">
+                                    <i className="fas fa-tools text-6xl text-primary-600 mb-6"></i>
+                                    <h2 className="text-3xl font-bold text-gray-800 mb-6">Portfolio Coming Soon</h2>
+                                    <p className="text-xl text-gray-600 mb-8">
+                                        We're currently working on showcasing our latest projects. In the meantime, we'd love to discuss how we can help transform your online presence.
+                                    </p>
+                                    <Link to="/contact" className="bg-primary-600 text-white px-8 py-3 rounded-lg hover:bg-primary-700 transition-colors font-semibold">
+                                        Schedule a Consultation
+                                    </Link>
+                                </div>
+                                
+                                <div className="mt-20">
+                                    <h3 className="text-2xl font-bold text-gray-800 mb-8 fade-in-up">What Our Clients Are Saying</h3>
+                                    <div className="grid md:grid-cols-2 gap-8">
+                                        <div className="bg-white p-8 rounded-xl shadow-lg fade-in-up">
+                                            <div className="flex mb-4">
+                                                {[...Array(5)].map((_, i) => (
+                                                    <i key={i} className="fas fa-star text-yellow-400"></i>
+                                                ))}
+                                            </div>
+                                            <p className="text-gray-700 mb-4 italic">
+                                                "Zander completely transformed our website and our online visibility. Our lead generation has increased by 200% since working with MN Ascend."
+                                            </p>
+                                            <div className="font-semibold text-gray-800">Jennifer Adams</div>
+                                            <div className="text-gray-600">Local Service Business</div>
+                                        </div>
+                                        
+                                        <div className="bg-white p-8 rounded-xl shadow-lg fade-in-up">
+                                            <div className="flex mb-4">
+                                                {[...Array(5)].map((_, i) => (
+                                                    <i key={i} className="fas fa-star text-yellow-400"></i>
+                                                ))}
+                                            </div>
+                                            <p className="text-gray-700 mb-4 italic">
+                                                "Professional, reliable, and delivers results. The ongoing SEO management has kept us at the top of search results consistently."
+                                            </p>
+                                            <div className="font-semibold text-gray-800">Robert Kim</div>
+                                            <div className="text-gray-600">E-commerce Store Owner</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            );
+        };
+        
+        // Blog Page Component
+        const BlogPage = () => {
+            const blogPosts = [
+                {
+                    title: '10 Essential SEO Tips for Small Businesses',
+                    excerpt: 'Discover the fundamental SEO strategies that can help your small business compete with larger competitors online.',
+                    date: 'March 15, 2024',
+                    readTime: '5 min read',
+                    category: 'SEO'
+                },
+                {
+                    title: 'Why Mobile-First Design Matters in 2024',
+                    excerpt: 'Learn why prioritizing mobile user experience is crucial for your website\'s success and search engine rankings.',
+                    date: 'March 10, 2024',
+                    readTime: '7 min read',
+                    category: 'Web Design'
+                },
+                {
+                    title: 'The ROI of Professional Web Development',
+                    excerpt: 'Understanding how investing in quality web development pays off through improved conversions and user experience.',
+                    date: 'March 5, 2024',
+                    readTime: '6 min read',
+                    category: 'Business'
+                }
+            ];
+            
+            return (
+                <div className="pt-24">
+                    <section className="py-20 bg-gradient-to-r from-primary-600 to-primary-800 text-white">
+                        <div className="container mx-auto px-4 text-center">
+                            <h1 className="text-5xl font-bold mb-6 fade-in-up">Blog & Resources</h1>
+                            <p className="text-xl max-w-3xl mx-auto fade-in-up">
+                                Insights, tips, and strategies to help your business succeed online
+                            </p>
+                        </div>
+                    </section>
+                    
+                    <section className="py-20">
+                        <div className="container mx-auto px-4">
+                            <div className="max-w-4xl mx-auto">
+                                <div className="grid gap-8">
+                                    {blogPosts.map((post, index) => (
+                                        <article key={index} className="bg-white p-8 rounded-xl shadow-lg hover-lift fade-in-up">
+                                            <div className="flex items-center mb-4">
+                                                <span className="bg-primary-100 text-primary-600 px-3 py-1 rounded-full text-sm font-semibold">
+                                                    {post.category}
+                                                </span>
+                                                <span className="text-gray-500 ml-4">{post.date}</span>
+                                                <span className="text-gray-500 ml-4">{post.readTime}</span>
+                                            </div>
+                                            <h2 className="text-2xl font-bold text-gray-800 mb-4 hover:text-primary-600 transition-colors cursor-pointer">
+                                                {post.title}
+                                            </h2>
+                                            <p className="text-gray-600 mb-6">{post.excerpt}</p>
+                                            <button className="text-primary-600 font-semibold hover:text-primary-700 transition-colors">
+                                                Read More →
+                                            </button>
+                                        </article>
+                                    ))}
+                                </div>
+                                
+                                <div className="text-center mt-12 fade-in-up">
+                                    <p className="text-gray-600 mb-6">
+                                        Want to stay updated with the latest insights and tips?
+                                    </p>
+                                    <Link to="/contact" className="bg-primary-600 text-white px-8 py-3 rounded-lg hover:bg-primary-700 transition-colors font-semibold">
+                                        Subscribe to Updates
+                                    </Link>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            );
+        };
+        
+        // Contact Page Component
+        const ContactPage = () => {
+            const [formData, setFormData] = useState({
+                name: '',
+                email: '',
+                phone: '',
+                message: ''
+            });
+            const [isSubmitting, setIsSubmitting] = useState(false);
+            const [isSubmitted, setIsSubmitted] = useState(false);
+            
+            const handleInputChange = (e) => {
+                setFormData({
+                    ...formData,
+                    [e.target.name]: e.target.value
+                });
+            };
+            
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                setIsSubmitting(true);
+                
+                // Simulate form submission
+                setTimeout(() => {
+                    setIsSubmitting(false);
+                    setIsSubmitted(true);
+                    setFormData({ name: '', email: '', phone: '', message: '' });
+                }, 2000);
+            };
+            
+            return (
+                <div className="pt-24">
+                    <section className="py-20 bg-gradient-to-r from-primary-600 to-primary-800 text-white">
+                        <div className="container mx-auto px-4 text-center">
+                            <h1 className="text-5xl font-bold mb-6 fade-in-up">Get In Touch</h1>
+                            <p className="text-xl max-w-3xl mx-auto fade-in-up">
+                                Ready to elevate your online presence? Let's discuss your project and goals.
+                            </p>
+                        </div>
+                    </section>
+                    
+                    <section className="py-20">
+                        <div className="container mx-auto px-4">
+                            <div className="max-w-6xl mx-auto">
+                                <div className="grid lg:grid-cols-2 gap-12">
+                                    {/* Contact Form */}
+                                    <div className="fade-in-up">
+                                        <h2 className="text-3xl font-bold text-gray-800 mb-6">Send Us a Message</h2>
+                                        
+                                        {isSubmitted ? (
+                                            <div className="bg-green-50 border border-green-200 rounded-lg p-6 text-center">
+                                                <i className="fas fa-check-circle text-green-500 text-4xl mb-4"></i>
+                                                <h3 className="text-xl font-semibold text-green-800 mb-2">Thank You!</h3>
+                                                <p className="text-green-700">Your message has been sent successfully. We'll get back to you within 24 hours.</p>
+                                            </div>
+                                        ) : (
+                                            <form onSubmit={handleSubmit} className="space-y-6">
+                                                <div>
+                                                    <label htmlFor="name" className="block text-gray-700 font-semibold mb-2">Full Name</label>
+                                                    <input
+                                                        type="text"
+                                                        id="name"
+                                                        name="name"
+                                                        value={formData.name}
+                                                        onChange={handleInputChange}
+                                                        required
+                                                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                                                        placeholder="Your full name"
+                                                    />
+                                                </div>
+                                                
+                                                <div>
+                                                    <label htmlFor="email" className="block text-gray-700 font-semibold mb-2">Email Address</label>
+                                                    <input
+                                                        type="email"
+                                                        id="email"
+                                                        name="email"
+                                                        value={formData.email}
+                                                        onChange={handleInputChange}
+                                                        required
+                                                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                                                        placeholder="your@email.com"
+                                                    />
+                                                </div>
+                                                
+                                                <div>
+                                                    <label htmlFor="phone" className="block text-gray-700 font-semibold mb-2">Phone Number</label>
+                                                    <input
+                                                        type="tel"
+                                                        id="phone"
+                                                        name="phone"
+                                                        value={formData.phone}
+                                                        onChange={handleInputChange}
+                                                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                                                        placeholder="(555) 123-4567"
+                                                    />
+                                                </div>
+                                                
+                                                <div>
+                                                    <label htmlFor="message" className="block text-gray-700 font-semibold mb-2">Message</label>
+                                                    <textarea
+                                                        id="message"
+                                                        name="message"
+                                                        value={formData.message}
+                                                        onChange={handleInputChange}
+                                                        required
+                                                        rows="5"
+                                                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                                                        placeholder="Tell us about your project..."
+                                                    ></textarea>
+                                                </div>
+                                                
+                                                <button
+                                                    type="submit"
+                                                    disabled={isSubmitting}
+                                                    className="w-full bg-primary-600 text-white px-8 py-4 rounded-lg hover:bg-primary-700 transition-colors font-semibold disabled:opacity-50"
+                                                >
+                                                    {isSubmitting ? (
+                                                        <span className="flex items-center justify-center">
+                                                            <div className="loading mr-2"></div>
+                                                            Sending...
+                                                        </span>
+                                                    ) : (
+                                                        'Send Message'
+                                                    )}
+                                                </button>
+                                            </form>
+                                        )}
+                                    </div>
+                                    
+                                    {/* Contact Information */}
+                                    <div className="fade-in-up">
+                                        <h2 className="text-3xl font-bold text-gray-800 mb-6">Get In Touch</h2>
+                                        <p className="text-gray-600 mb-8">
+                                            Ready to discuss your project? Reach out using any of the methods below, and we'll respond promptly.
+                                        </p>
+                                        
+                                        <div className="space-y-6">
+                                            <div className="flex items-center">
+                                                <div className="bg-primary-100 p-3 rounded-lg mr-4">
+                                                    <i className="fas fa-phone text-primary-600"></i>
+                                                </div>
+                                                <div>
+                                                    <div className="font-semibold text-gray-800">Phone</div>
+                                                    <a href="tel:+15551234567" className="text-primary-600 hover:text-primary-700">
+                                                        (555) 123-4567
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            
+                                            <div className="flex items-center">
+                                                <div className="bg-primary-100 p-3 rounded-lg mr-4">
+                                                    <i className="fas fa-envelope text-primary-600"></i>
+                                                </div>
+                                                <div>
+                                                    <div className="font-semibold text-gray-800">Email</div>
+                                                    <a href="mailto:info@mnascend.com" className="text-primary-600 hover:text-primary-700">
+                                                        info@mnascend.com
+                                                    </a>
+                                                </div>
+                                            </div>
+                                            
+                                            <div className="flex items-center">
+                                                <div className="bg-primary-100 p-3 rounded-lg mr-4">
+                                                    <i className="fas fa-map-marker-alt text-primary-600"></i>
+                                                </div>
+                                                <div>
+                                                    <div className="font-semibold text-gray-800">Location</div>
+                                                    <div className="text-gray-600">Minnesota, USA</div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div className="flex items-center">
+                                                <div className="bg-primary-100 p-3 rounded-lg mr-4">
+                                                    <i className="fas fa-clock text-primary-600"></i>
+                                                </div>
+                                                <div>
+                                                    <div className="font-semibold text-gray-800">Response Time</div>
+                                                    <div className="text-gray-600">Within 24 hours</div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div className="mt-8 p-6 bg-gray-50 rounded-lg">
+                                            <h3 className="font-bold text-gray-800 mb-4">Connect With Us</h3>
+                                            <div className="flex space-x-4">
+                                                <a href="#" className="text-primary-600 hover:text-primary-700 text-2xl">
+                                                    <i className="fab fa-linkedin"></i>
+                                                </a>
+                                                <a href="#" className="text-primary-600 hover:text-primary-700 text-2xl">
+                                                    <i className="fab fa-twitter"></i>
+                                                </a>
+                                                <a href="#" className="text-primary-600 hover:text-primary-700 text-2xl">
+                                                    <i className="fab fa-facebook"></i>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            );
+        };
+        
+        // 404 Page Component
+        const NotFoundPage = () => {
+            return (
+                <div className="pt-24 min-h-screen flex items-center justify-center">
+                    <div className="text-center fade-in-up">
+                        <div className="text-6xl text-primary-600 mb-4">404</div>
+                        <h1 className="text-4xl font-bold text-gray-800 mb-4">Page Not Found</h1>
+                        <p className="text-xl text-gray-600 mb-8">
+                            Sorry, the page you're looking for doesn't exist.
+                        </p>
+                        <Link to="/" className="bg-primary-600 text-white px-8 py-3 rounded-lg hover:bg-primary-700 transition-colors font-semibold">
+                            Return Home
+                        </Link>
+                    </div>
+                </div>
+            );
+        };
+        
+        // Footer Component
+        const Footer = () => {
+            return (
+                <footer className="bg-gray-800 text-white py-12">
+                    <div className="container mx-auto px-4">
+                        <div className="grid md:grid-cols-4 gap-8">
+                            <div>
+                                <h3 className="text-2xl font-bold mb-4">MN Ascend</h3>
+                                <p className="text-gray-300 mb-4">
+                                    Professional website design and SEO management services that drive results and build trust.
+                                </p>
+                                <div className="flex space-x-4">
+                                    <a href="#" className="text-gray-300 hover:text-white">
+                                        <i className="fab fa-linkedin text-xl"></i>
+                                    </a>
+                                    <a href="#" className="text-gray-300 hover:text-white">
+                                        <i className="fab fa-twitter text-xl"></i>
+                                    </a>
+                                    <a href="#" className="text-gray-300 hover:text-white">
+                                        <i className="fab fa-facebook text-xl"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <h4 className="text-lg font-semibold mb-4">Services</h4>
+                                <ul className="space-y-2 text-gray-300">
+                                    <li><Link to="/services" className="hover:text-white">Website Design</Link></li>
+                                    <li><Link to="/services" className="hover:text-white">SEO Optimization</Link></li>
+                                    <li><Link to="/services" className="hover:text-white">SEO Management</Link></li>
+                                    <li><Link to="/services" className="hover:text-white">AI Automation</Link></li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 className="text-lg font-semibold mb-4">Company</h4>
+                                <ul className="space-y-2 text-gray-300">
+                                    <li><Link to="/about" className="hover:text-white">About</Link></li>
+                                    <li><Link to="/portfolio" className="hover:text-white">Portfolio</Link></li>
+                                    <li><Link to="/blog" className="hover:text-white">Blog</Link></li>
+                                    <li><Link to="/contact" className="hover:text-white">Contact</Link></li>
+                                </ul>
+                            </div>
+                            
+                            <div>
+                                <h4 className="text-lg font-semibold mb-4">Contact Info</h4>
+                                <div className="space-y-2 text-gray-300">
+                                    <div>
+                                        <i className="fas fa-phone mr-2"></i>
+                                        <a href="tel:+15551234567" className="hover:text-white">(555) 123-4567</a>
+                                    </div>
+                                    <div>
+                                        <i className="fas fa-envelope mr-2"></i>
+                                        <a href="mailto:info@mnascend.com" className="hover:text-white">info@mnascend.com</a>
+                                    </div>
+                                    <div>
+                                        <i className="fas fa-map-marker-alt mr-2"></i>
+                                        Minnesota, USA
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-300">
+                            <p>&copy; 2024 MN Ascend. All rights reserved. | <a href="#" className="hover:text-white">Privacy Policy</a></p>
+                        </div>
+                    </div>
+                </footer>
+            );
+        };
+        
+        // Main App Component
+        const App = () => {
+            useEffect(() => {
+                // Scroll to top on route change
+                window.scrollTo(0, 0);
+            }, []);
+            
+            return (
+                <BrowserRouter>
+                    <div className="App">
+                        <Header />
+                        <main>
+                            <Routes>
+                                <Route path="/" element={<HomePage />} />
+                                <Route path="/services" element={<ServicesPage />} />
+                                <Route path="/about" element={<AboutPage />} />
+                                <Route path="/portfolio" element={<PortfolioPage />} />
+                                <Route path="/blog" element={<BlogPage />} />
+                                <Route path="/contact" element={<ContactPage />} />
+                                <Route path="*" element={<NotFoundPage />} />
+                            </Routes>
+                        </main>
+                        <Footer />
+                    </div>
+                </BrowserRouter>
+            );
+        };
+        
+        // Render the app
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>
